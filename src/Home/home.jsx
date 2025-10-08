@@ -39,39 +39,41 @@ function Home() {
   }
 
   return (
-    <div className='container-div'>
-      <h1>BMI Calculator</h1>
+    <div className='page-wrapper'>
+      <div className='container-div'>
+        <h1>BMI Calculator</h1>
 
-      <label htmlFor="height-input">Input your height (cm):</label>
-      <input
-        type="number"
-        step="0.01"
-        id="height-input"
-        value={height}
-        placeholder='e.g 150cm'
-        onChange={(e) => setHeight(e.target.value)}
-      />
+        <label htmlFor="height-input">Input your height (cm):</label>
+        <input
+          type="number"
+          step="0.01"
+          id="height-input"
+          value={height}
+          placeholder='e.g 150cm'
+          onChange={(e) => setHeight(e.target.value)}
+        />
 
-      <label htmlFor="weight-input">Input your weight (kg):</label>
-      <input
-        type="number"
-        step="0.1"
-        id="weight-input"
-        value={weight}
-        placeholder='e.g 50kg'
-        onChange={(e) => setWeight(e.target.value)}
-      />
+        <label htmlFor="weight-input">Input your weight (kg):</label>
+        <input
+          type="number"
+          step="0.1"
+          id="weight-input"
+          value={weight}
+          placeholder='e.g 50kg'
+          onChange={(e) => setWeight(e.target.value)}
+        />
 
-      <div>
-        <button type="button" className="submit" onClick={calculateBMI}>
-          Submit
-        </button>
-        <button type="reset" className="reset" onClick={resetForm}>
-          Reset
-        </button>
+        <div>
+          <button type="button" className="submit" onClick={calculateBMI}>
+            Submit
+          </button>
+          <button type="reset" className="reset" onClick={resetForm}>
+            Reset
+          </button>
+        </div>
+
+        {output && <p className="result">{output}</p>}
       </div>
-
-      {output && <p className="result">{output}</p>}
     </div>
   )
 }
